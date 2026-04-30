@@ -1,0 +1,11 @@
+com/example/converter/AzureBlobConverter.class
+com/example/dto/ListFilesRequestDto$Builder.class
+com/example/settings/AzureBlobAccessorSettings$Builder.class
+com/example/dto/ListFilesRequestDto.class
+com/example/settings/AzureBlobAccessorSettings$CredentialsProvider.class
+com/example/settings/AzureBlobAccessorSettings.class
+com/example/accessor/AzureBlobReader.class
+com/example/config/AzureAccessor.class
+com/example/AzureBlobSample.class
+com/example/dto/ListedFilesDto.class
+com/example/dto/BlobFileDto.class

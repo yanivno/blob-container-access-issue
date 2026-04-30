@@ -1,0 +1,8 @@
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/AzureBlobSample.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/accessor/AzureBlobReader.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/config/AzureAccessor.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/converter/AzureBlobConverter.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/dto/BlobFileDto.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/dto/ListFilesRequestDto.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/dto/ListedFilesDto.java
+/Users/yanivnorman/Downloads/azure-blob-sample/src/main/java/com/example/settings/AzureBlobAccessorSettings.java

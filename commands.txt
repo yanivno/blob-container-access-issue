@@ -1,0 +1,50 @@
+ az aks create \                                        (island-aks-byo/default)
+  --resource-group gong-rg \
+  --name gongcluster \
+  --location swedencentral \
+  --node-count 2 \
+  --node-vm-size Standard_D4_v5 \
+  --enable-oidc-issuer \
+  --enable-workload-identity \
+  --generate-ssh-keys
+
+az identity create -g gong-rg -n azure-blob-mi
+#{
+   "clientId": "2c647ac3-1d6c-44d3-970e-ed6aa8c4aef8",
+   "id": "/subscriptions/769605f1-29f2-4fd5-a384-016c3b6f1ed0/resourcegroups/gong-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/azure-blob-mi",
+   "isolationScope": "None",
+   "location": "swedencentral",
+   "name": "azure-blob-mi",
+   "principalId": "5684ba37-f9a8-414c-b01c-98f6158e27a3",
+   "resourceGroup": "gong-rg",
+   "systemData": null,
+   "tags": {},
+   "tenantId": "16b3c013-d300-468d-ac64-7eda0820b6d3",
+   "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  }
+ #
+
+# Create federated identity credential (links K8s SA to MI)
+OIDC_ISSUER=$(az aks show -g gong-rg -n gongcluster --query oidcIssuerProfile.issuerUrl -o tsv)
+az identity federated-credential create \
+ --name azure-blob-sample-fic \
+ --identity-name azure-blob-mi \
+ --resource-group gong-rg \
+ --issuer "$OIDC_ISSUER" \
+ --subject system:serviceaccount:azure-blob-sample:azure-blob-sample-sa \
+ --audiences api://AzureADTokenExchange
+
+# Connect to the AKS cluster and store credentials in ~/.kube/config
+az aks get-credentials \
+ --resource-group gong-rg \
+ --name gongcluster \
+ --overwrite-existing
+
+# Verify connection
+kubectl cluster-info
+kubectl get nodes
+
+
+
+docker build --platform=linux/amd64 . -t yanivno/sampleblobclient:2
+
